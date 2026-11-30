@@ -44,6 +44,21 @@
     .chaps button{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
     .chaps button:hover{border-color:var(--accent)}.chaps span{color:var(--muted);font-weight:500;margin-left:5px}
     .chaps .dl{margin-left:auto;font-size:13px;color:var(--muted);align-self:center;text-decoration:none}
+  
+    .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+    .feat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+    .feat b{display:block;font-size:15px;margin-bottom:4px}
+    .feat span{color:var(--muted);font-size:13px;line-height:1.5}
+    .feat .i{font-size:22px;display:block;margin-bottom:6px}
+    .steps3{counter-reset:s;list-style:none;padding:0;margin:0}
+    .steps3 li{counter-increment:s;position:relative;padding:0 0 14px 40px;line-height:1.6}
+    .steps3 li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+    details.more{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin-bottom:12px}
+    details.more summary{cursor:pointer;font-weight:700}
+    details.more[open] summary{margin-bottom:10px}
+    details.more p,details.more li{font-size:14px;line-height:1.6;color:#3d3f3a}
+    .lead{font-size:15px;color:#5e605a;margin:-8px 0 18px}
+    @media(max-width:760px){.feat{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -53,152 +68,67 @@
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="dot"></span>Extension Chrome · RWS + Linkfire</div>
-        <h1>Ta sortie prête dans RWS, et ses liens Linkfire en série.</h1>
-        <p class="intro"><b>Auto Release</b> (anciennement Linkfire Auto) regroupe les outils Chrome d’une sortie. Dans <b>RWS</b>, il pose les dates, les pays, le Post Release des snippets, le Market Scope et le Rush ; tu gardes le Publish. Pour <b>Linkfire</b>, tu donnes l’artiste, le titre, l’UPC et la date de sortie (ou un fichier Excel avec plusieurs sorties). L’extension crée chaque lien dans Linkfire, programme le rescan à la date de sortie, publie, puis te rend tous les liens à copier.</p>
+        <div class="eyebrow"><span class="dot"></span>Extension Chrome · RWS · Linkfire</div>
+        <h1>Tout ce qui suit R2, en quelques clics.</h1>
+        <p class="intro">RWS, liens Linkfire, pitch, cover et audio : l’extension prépare, toi tu publies.</p>
       </div>
       <aside class="side">
-        <div class="side-label">Version actuelle</div>
         <div class="ver">2.8.4</div>
-        <a class="btn p" href="./downloads/Auto-Release-2.8.4.zip">Télécharger l’extension</a>
-        <a class="btn s" href="./downloads/modele-mise-en-ligne.xlsx" download>Modèle Excel commun</a>
-        <a class="btn" style="background:#fff;border:1px solid var(--line);color:var(--ink)" href="#tuto">▶ Voir le tuto vidéo (1 min)</a>
-        <p class="note">À installer sur un ordinateur où Linkfire est déjà accessible et connecté dans Chrome.</p>
+        <a class="btn p" href="./downloads/Auto-Release-2.8.4.zip">Télécharger</a>
+        <a class="btn" style="background:#fff;border:1px solid var(--line);color:var(--ink)" href="#tuto">▶ Tuto vidéo (1 min)</a>
       </aside>
     </section>
 
-    <h2 id="tuto">Tuto vidéo : les liens Linkfire <small style="font-weight:400;color:#6b7280">(tourné sous l’ancien nom Linkfire Auto)</small></h2>
+    <div class="feat">
+      <div><span class="i">⚙️</span><b>RWS</b><span>Dates, pays, Market Scope, Rush. Release ou ISRC vidéo.</span></div>
+      <div><span class="i">👀</span><b>Voyants</b><span>Tout est vert ? Notification ou Publish tout seul.</span></div>
+      <div><span class="i">🔗</span><b>Linkfire</b><span>Les liens pre-save en série.</span></div>
+      <div><span class="i">🎧</span><b>Pitch</b><span>Tableau PITCH + Spotify for Artists.</span></div>
+      <div><span class="i">🖼️</span><b>CWS</b><span>La cover TIFF envoyée.</span></div>
+      <div><span class="i">🎵</span><b>AIT</b><span>Les WAV associés aux bonnes pistes.</span></div>
+    </div>
+
+    <h2>Installer</h2>
+    <div class="card">
+      <ol class="steps3">
+        <li>Télécharge le zip et dézippe-le dans un dossier qui ne bougera pas.</li>
+        <li>Ouvre <code>chrome://extensions</code> et active le <b>Mode développeur</b>.</li>
+        <li>« Charger l’extension non empaquetée » → choisis le dossier.</li>
+      </ol>
+      <p class="note">Mise à jour : remplace le dossier, puis la flèche ↻ sur l’extension.</p>
+    </div>
+
+    <h2>Utiliser</h2>
+    <div class="card">
+      <ol class="steps3">
+        <li>Clique l’icône pour ouvrir le panneau.</li>
+        <li>Carte RWS : UPC (ou ISRC vidéo), date, puis <b>⚙️ Préparer</b>.</li>
+        <li>Les autres cartes (Linkfire, Pitch, CWS, AIT) reprennent la même sortie.</li>
+      </ol>
+      <p class="note">Les boutons finaux (Publish, Submit, Pitch) restent pour toi, sauf si tu actives « Publish tout seul ».</p>
+    </div>
+
+    <h2 id="tuto">Tuto vidéo</h2>
     <div class="tuto">
-      <video id="tutoVid" controls preload="metadata" playsinline poster="./videos/tuto-linkfire-auto.jpg" aria-label="Tutoriel vidéo Linkfire Auto"><source src="./videos/tuto-linkfire-auto.mp4" type="video/mp4"></video>
-      <div class="chaps"><button data-t="4">Installer<span>0:04</span></button><button data-t="14">Scanner RWS<span>0:14</span></button><button data-t="30">Lancer la création<span>0:30</span></button><button data-t="49">À retenir<span>0:49</span></button><a class="dl" href="./videos/tuto-linkfire-auto.mp4" download>Télécharger la vidéo</a></div>
-    </div>
-    <script>document.querySelectorAll('.chaps button').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById('tutoVid');v.currentTime=+b.dataset.t;v.play();}));</script>
-
-    <h2 id="format">Format commun : mail et tableau</h2>
-    <div class="card">
-      <p>Pour que les extensions lisent toutes les sorties de la même façon, tout le monde suit ce format. <b>Une info par ligne, sous la forme « Clé : valeur »</b>, noms séparés par des virgules, date en JJ/MM/AAAA.</p>
-      <pre id="mailModel" style="white-space:pre-wrap;background:#f5f5f4;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px">MISE EN LIGNE – ARTISTE PRINCIPAL – TITRE – SORTIE LE JJ/MM/AAAA
-
-Type de sortie : Single / Snippet / Album
-Date de sortie : JJ/MM/AAAA
-Artiste principal :
-Featuring :
-Titre :
-Version :
-Auteurs :
-Compositeurs :
-Producteurs :
-Mix / Master :
-Genre :
-Label :
-Territoire : Monde
-UPC : à générer
-ISRC : à générer
-Assets : (lien)</pre>
-      <button class="btn s" style="background:#fff;border:1px solid var(--line);color:var(--ink)" onclick="navigator.clipboard.writeText(document.getElementById('mailModel').innerText).then(()=>{this.textContent='Copié ✓'})">📋 Copier le modèle de mail</button>
-      <a class="btn s" style="background:#fff;border:1px solid var(--line);color:var(--ink)" href="./downloads/modele-mise-en-ligne.xlsx" download>Télécharger le modèle Excel</a>
-      <ul>
-        <li><b>Artiste principal</b> : un seul nom. Les invités vont dans <b>Featuring</b>.</li>
-        <li><b>Auteurs</b> : obligatoires pour R2 (Prénom Nom).</li>
-        <li><b>Snippet</b> : dans « ISRC », mets l’ISRC de la piste complète.</li>
-        <li><b>Tableau</b> : une ligne = un titre ; un album = plusieurs lignes avec le même UPC et le même « Projet ». Dans Auto R2 (Firefox), tu peux coller la ligne des titres + la ligne du morceau à la place du mail. Ici, importe-le dans la carte « Importer tes sorties » (un album = un seul lien, au nom du projet). Il s’ouvre aussi dans Google Sheets.</li>
-        <li>Un mail « à l’ancienne » (artistes en liste, « Beatmaker », nom de dossier « 20261212-ARTISTE - … : TITRE ») est encore compris, mais il manque souvent les auteurs : l’extension te le dit.</li>
-      </ul>
+      <video id="tutoVid" controls preload="metadata" playsinline poster="./videos/tuto-linkfire-auto.jpg" aria-label="Tutoriel vidéo"><source src="./videos/tuto-linkfire-auto.mp4" type="video/mp4"></video>
+      <div class="chaps"><button data-t="4">Installer<span>0:04</span></button><button data-t="14">Scanner RWS<span>0:14</span></button><button data-t="30">Lancer<span>0:30</span></button><button data-t="49">À retenir<span>0:49</span></button></div>
     </div>
 
-    <h2 id="cws">Nouveau dans la 2.6 : CWS (cover)</h2>
-    <div class="card">
-      <ol>
-        <li>Carte <b>CWS</b> du panneau : l’UPC est repris de la sortie affichée dans RWS. Clique <b>🖼️ Préparer CWS</b>.</li>
-        <li>L’extension cherche l’UPC dans CWS et clique <b>Add Resource</b> (ou ouvre la ressource si elle existe déjà).</li>
-        <li>Glisse la cover <b>TIFF carrée</b> dans « Drop your files here » : l’extension clique <b>Upload</b> et attend la fin.</li>
-        <li>Un fichier qui n’est pas en .tif/.tiff est refusé avant l’envoi.</li>
-      </ol>
-    </div>
-
-    <h2 id="expire">Nouveau dans la 2.4 : expirer une sortie</h2>
-    <div class="card">
-      <p><b>👀 Main levée RWS (voyants)</b> : dans la carte RWS, choisis ce qui se passe quand Label Copy, Rights, Market Scope, Assets et Pricing (ou Clearance) sont tous verts : une <b>notification « Je publie ? »</b> (bouton « Publier maintenant ») ou <b>Publish cliqué tout seul</b>. La surveillance démarre après « Préparer » (ou avec « 👀 Surveiller l’onglet RWS ouvert »). Laisse Chrome et l’onglet RWS ouverts (2ᵉ écran par exemple) et le PC allumé ; le panneau peut être fermé. La page est rechargée toutes les 3 minutes, vérifiée chaque minute, et la publication n’a lieu que si tout est vert au moment du clic.</p>
-      <p><b>ISRC vidéo (clip)</b> : dans la carte RWS, tape l’<b>ISRC de la vidéo</b> à la place de l’UPC (le type passe tout seul sur « ISRC vidéo ») et la date de sortie, puis <b>⚙️ Préparer</b>. L’extension ouvre la ressource dans le Resource Workspace, déplie <b>Manage Resource</b>, ajoute la date + tous les pays dans Release Date(s), enregistre, puis clique <b>Confirm Market Scope</b>. Le <b>Publish Resource</b> reste pour toi.</p>
-      <p>Carte RWS → <b>⛔ Expirer la sortie</b> : avec l’UPC du champ ci-dessus et la date d’expiration (la veille par défaut), l’extension ouvre la sortie, déplie Manage Release, met la date d’expiration sur chaque ligne « Release Date(s) » (edit → Expiry Date → update) et enregistre. Deux clics pour confirmer. Le <b>Publish Release</b> reste pour toi.</p>
-    </div>
-
-    <h2 id="ait">Nouveau dans la 2.2 : AIT (audio)</h2>
-    <div class="card">
-      <ol>
-        <li>Ouvre AIT dans un onglet. Dans le panneau, carte <b>AIT</b> : l’UPC est repris de la sortie lue sur RWS. Clique <b>🎵 Préparer AIT</b>.</li>
-        <li>L’extension clique <b>New Draft</b>, saisit l’UPC et valide.</li>
-        <li>Glisse tes fichiers audio (WAV) dans AIT : l’extension attend la fin de l’analyse.</li>
-        <li>Elle associe chaque fichier à la bonne piste : numéro dans le nom (<code>partie-01</code> ↔ Snippet 1, ou piste 1), titre, puis durée. Elle signale les durées qui ne collent pas.</li>
-        <li>Le <b>Submit Job</b> reste pour toi.</li>
-      </ol>
-      <p class="note">2.2 corrige aussi l’ajout au tableau PITCH : l’onglet s’affiche « 1 PITCH » dans Sheets et n’était pas reconnu.</p>
-    </div>
-
-    <h2 id="pitch">Le pitch (tableau PITCH + Spotify)</h2>
-    <div class="card">
-      <p>Sur la page de la sortie dans RWS, après <b>🔎 Lire la sortie RWS ouverte</b>, la carte <b>Pitch</b> propose :</p>
-      <ol>
-        <li><b>📋 Ajouter la sortie au tableau PITCH</b> : choisis le titre à pitcher (pour un album ou une deluxe, le titre mis en avant). L’extension ajoute une ligne <b>tout en haut</b> de l’onglet PITCH du fichier « UMA - PITCH - MONETISATION ISRC VIDEO » : date, UPC (zéros gardés), ISRC, artistes, titre. Si la sortie y est déjà, rien n’est ajouté. Le fichier peut être ouvert dans un autre onglet de Chrome (n’importe quelle fenêtre) ; sinon l’extension l’ouvre.</li>
-        <li><b>🎧 Pitch Spotify for Artists</b> : ville d’origine, genres, cultures, moods, instruments, langue, « This Is » et description (bouton <b>↧ reprendre du tableau</b> : colonne « Pitch Spotify », sinon « Pitch en FR »). L’extension choisit l’artiste, la sortie à venir et le titre, remplit les 4 étapes et <b>s’arrête sur l’écran Review</b> : c’est toi qui cliques « Pitch ». Tes réglages sont gardés pour la fois suivante.</li>
-      </ol>
-      <p class="note">Il faut être connecté à Google (le compte qui a accès au tableau) et à Spotify for Artists dans Chrome.</p>
-    </div>
-
-    <h2 id="rws">Préparer la sortie dans RWS</h2>
-    <div class="card">
-      <p>Dans le panneau, carte <b>« Préparer la sortie dans RWS »</b> : donne l’<b>UPC</b>, la <b>date de sortie</b> et le <b>type</b> (Snippet, Single, Album/EP — ou « Lu sur RWS »), puis <b>⚙️ Préparer la sortie dans RWS</b>. L’extension ouvre elle-même la sortie dans RWS (si tu as déjà la sortie ouverte, les champs se remplissent tout seuls) et fait :</p>
-      <ol>
-        <li><b>Manage Release</b> : la date de sortie + <i>add all countries</i>, puis save.</li>
-        <li>Pour un <b>snippet</b> : <b>Post Release</b> « Available To » dès la date de sortie, tous les pays, tous les partenaires (Meta, TikTok, YouTube Shorts Snippets), puis save.</li>
-        <li><b>Confirm Market Scope</b>.</li>
-        <li><b>Delivery Settings</b> : Rush delivery sur Yes <b>seulement si la sortie est dans moins de 5 jours</b> (ou déjà passée) ; la case se coche toute seule et tu peux la changer.</li>
-      </ol>
-      <p class="note">Le <b>Publish Release</b> reste toujours pour toi. Si une étape bloque, fais-la à la main et relance : ce qui est déjà fait est sauté.</p>
-    </div>
-
-    <div class="card" style="border-color:#f59e0b">
-      <p><b>Tu avais Linkfire Auto ?</b> Installe Auto Release (ci-dessous), puis dans <code>chrome://extensions</code> clique <b>Supprimer</b> sur l’ancienne « Linkfire Auto Pre-save » pour ne pas garder les deux. Les liens déjà créés restent dans Linkfire.</p>
-    </div>
-
-    <h2>Installation (une seule fois)</h2>
-    <div class="card">
-      <ol>
-        <li>Télécharge le zip et <b>dézippe-le</b> : tu obtiens un dossier <code>auto-release</code>. Range-le à un endroit où il ne bougera pas.</li>
-        <li>Dans Chrome, ouvre <code>chrome://extensions</code>.</li>
-        <li>Active <b>Mode développeur</b> (en haut à droite).</li>
-        <li>Clique sur <b>Charger l’extension non empaquetée</b> et choisis le dossier <code>auto-release</code>.</li>
-        <li>Épingle l’extension (icône puzzle 🧩), puis clique dessus : le panneau s’ouvre sur le côté.</li>
-      </ol>
-      <p class="note">Si « Mode développeur » est grisé, l’ordinateur bloque les extensions : demande à l’IT de l’autoriser.</p>
-    </div>
-
-    <h2>Utilisation</h2>
-    <div class="grid">
-      <div class="step"><b>1. Importer</b><p>Sur la page d’une sortie RWS, clique « Scanner l’onglet RWS ouvert » (ou scanne tous tes onglets RWS d’un coup) : artiste, titre, UPC, date <b>et la cover</b> sont repris de la page. Sinon : modèle Excel, copier-coller ou saisie à la main.</p></div>
-      <div class="step"><b>2. Vérifier</b><p>Contrôle le lien proposé : <code>Artiste1xArtiste2.lnk.to/titre</code> (3 caractères minimum après le /). Tu peux le modifier.</p></div>
-      <div class="step"><b>3. Lancer</b><p>Garde Linkfire connecté dans un onglet. Laisse tourner, puis copie tous les liens ou exporte-les en CSV.</p></div>
-    </div>
-    <div class="card">
-      <ul>
-        <li><b>Fenêtre à part</b> (coché par défaut) : Linkfire s’ouvre dans sa propre fenêtre et tu continues à travailler ailleurs. Une notification te prévient seulement en cas de blocage et à la fin ; l’icône de l’extension affiche l’avancement. Laisse cette fenêtre visible (2ᵉ écran par exemple), sans la réduire.</li>
-        <li><b>Mode Guidé</b> : l’extension attend ton « Continuer » avant chaque étape. Conseillé pour un premier essai.</li>
-        <li>En cas de blocage, un bandeau en bas à gauche de Linkfire explique quoi faire : <b>Réessayer</b>, faire l’étape à la main puis continuer, ou <b>Passer ce titre</b>.</li>
-        <li>Le bouton <b>Copier le diagnostic</b> copie l’état de la page pour signaler un problème.</li>
-        <li>Les zéros au début des UPC sont gardés, même si Excel les a enlevés.</li>
-      </ul>
-    </div>
-
-    <h2>Mise à jour</h2>
-    <div class="card">
-      <ol>
-        <li>Télécharge la nouvelle version et remplace l’ancien dossier <code>auto-release</code> par le nouveau.</li>
-        <li>Dans <code>chrome://extensions</code>, clique sur la flèche ↻ d’Auto Release.</li>
-      </ol>
-    </div>
+    <h2>Plus de détails</h2>
+    <details class="more"><summary>👀 Surveiller les voyants</summary>
+      <p>Laisse Chrome et l’onglet RWS ouverts (2ᵉ écran par exemple), PC allumé. Vérification chaque minute ; Publish seulement si les 5 voyants du haut sont verts.</p>
+    </details>
+    <details class="more"><summary>📋 Le modèle Excel</summary>
+      <p>Une ligne par titre. Il s’importe dans la carte Linkfire.</p>
+      <a class="btn" style="background:#fff;border:1px solid var(--line);color:var(--ink);display:inline-block" href="./downloads/modele-mise-en-ligne.xlsx" download>Modèle Excel</a>
+    </details>
+    <details class="more"><summary>🔑 Connexions nécessaires</summary>
+      <p>Dans Chrome : Linkfire, Google (tableau PITCH) et Spotify for Artists. Si « Mode développeur » est grisé, demande à l’IT.</p>
+    </details>
 
     <footer>Outil interne non officiel, non affilié à Linkfire.</footer>
   </main>
+  <script>document.querySelectorAll('.chaps button').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.tuto').querySelector('video');v.currentTime=+b.dataset.t;v.play();}));</script>
 <style>
 .copybox{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 6px 6px 12px;background:#0f172a;color:#e2e8f0;border-radius:10px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:100%}
 .copybox span{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;user-select:all}
