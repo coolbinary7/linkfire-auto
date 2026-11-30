@@ -970,3 +970,19 @@ $('#wDiag').addEventListener('click', async () => {
   await navigator.clipboard.writeText(txt).catch(() => {});
   msgIn('#wMsg', 'Diagnostic copié : colle-le dans la conversation avec Claude (aucun mot de passe dedans).', true);
 });
+
+// ---------- Version installée et version en ligne ----------
+(async () => {
+  const mine = chrome.runtime.getManifest().version;
+  const badge = document.getElementById('verBadge'); if (badge) badge.textContent = mine;
+  const box = document.getElementById('updBox'); if (!box) return;
+  const cmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
+  try {
+    const r = await fetch('https://coolbinary7.github.io/linkfire-auto/version.json?t=' + Date.now(), { cache: 'no-store' });
+    const v = await r.json();
+    if (cmp(v.version, mine) > 0) {
+      box.href = 'https://coolbinary7.github.io/linkfire-auto/'; box.hidden = false;
+      box.textContent = `⬆️ Mise à jour disponible : ${v.version} (tu as ${mine}). Clique pour la télécharger.`;
+    } else { box.className = 'upd ok'; box.hidden = false; box.removeAttribute('href'); box.textContent = `✓ À jour (${mine})`; setTimeout(() => { box.hidden = true; }, 4000); }
+  } catch (e) { /* hors ligne : on n'affiche rien */ }
+})();

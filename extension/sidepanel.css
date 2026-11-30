@@ -66,3 +66,6 @@ details{margin-top:8px}
 .wlist li{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-top:6px}
 .wlist li .l{font-size:11px;color:#475569;margin-top:2px}
 .wlist li button{margin:4px 0 0;padding:3px 8px;font-size:11px}
+
+.upd{display:block;margin:6px 0 0;padding:7px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;text-decoration:none}
+.upd.ok{background:#d1fae5;color:#065f46;font-weight:600}
